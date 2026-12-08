@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.maven.publish) apply false
+    alias(libs.plugins.dokka) apply false
     alias(libs.plugins.kover)
 }
 
@@ -66,8 +67,16 @@ subprojects {
     }
 
     if (name in libraryModules) {
+        apply(plugin = "org.jetbrains.dokka")
         apply(plugin = "com.vanniktech.maven.publish")
         extensions.configure<com.vanniktech.maven.publish.MavenPublishBaseExtension> {
+            // Sources jar, and a javadoc jar with the Dokka HTML of the public API (javadoc.io shows it)
+            configure(
+                com.vanniktech.maven.publish.KotlinJvm(
+                    javadocJar = com.vanniktech.maven.publish.JavadocJar.Dokka("dokkaGeneratePublicationHtml"),
+                    sourcesJar = true,
+                ),
+            )
             // Sonatype Central Portal; credentials and the signing key come from the environment when releasing
             // (ORG_GRADLE_PROJECT_mavenCentralUsername/-Password, ORG_GRADLE_PROJECT_signingInMemoryKey...), never the repo
             publishToMavenCentral()
@@ -119,7 +128,7 @@ kover {
         }
         filters {
             // The shared test fakes are not library code
-            excludes { packages("io.github.mafischer.kotlin2rtc.testing") }
+            excludes { packages("app.babyzzz.kotlin2rtc.testing") }
         }
     }
 }

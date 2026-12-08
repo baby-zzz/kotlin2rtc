@@ -12,6 +12,6 @@ dependencies {
 }
 
 application {
-    mainClass.set("io.github.mafischer.kotlin2rtc.cli.MainKt")
+    mainClass.set("app.babyzzz.kotlin2rtc.cli.MainKt")
     applicationName = "kotlin2rtc"
 }

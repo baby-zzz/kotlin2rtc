@@ -23,8 +23,8 @@ GStreamer...).
 | `kotlin2rtc-tapo` | *Planned:* the TP-Link Tapo private-protocol backchannel. No code yet, see [its README](kotlin2rtc-tapo/README.md) | core, codec |
 | `kotlin2rtc-cli` | A small command line sample: `discover`, `probe`, `talk` (not published) | onvif, rtsp |
 
-Group `io.github.mafischer`, artifacts named like the modules, packages `io.github.mafischer.kotlin2rtc.<module>`.
-Not on Maven Central yet (version `0.1.0-SNAPSHOT`); see "Using it" below.
+Group `app.babyzzz.kotlin2rtc` on Maven Central, artifacts named like the modules, packages
+`app.babyzzz.kotlin2rtc.<module>`; see "Using it" below. Made by [Baby Zzz's](https://babyzzz.app/open-source).
 
 ## Supported protocols
 
@@ -62,8 +62,8 @@ Not on Maven Central yet (version `0.1.0-SNAPSHOT`); see "Using it" below.
 Discovery and ONVIF (suspend functions; run them in a coroutine):
 
 ```kotlin
-import io.github.mafischer.kotlin2rtc.core.*
-import io.github.mafischer.kotlin2rtc.onvif.*
+import app.babyzzz.kotlin2rtc.core.*
+import app.babyzzz.kotlin2rtc.onvif.*
 
 // Which addresses cleartext camera protocols may reach: this device's subnets (on Android from LinkProperties),
 // plus private ranges for allowsCamera. Nothing else is contacted.
@@ -92,8 +92,8 @@ ptz.probeZoom() // ptz.opticalZoom: StateFlow<OpticalZoom>
 Talking to the camera's speaker (blocking calls: use an IO thread):
 
 ```kotlin
-import io.github.mafischer.kotlin2rtc.codec.BufferPcmSource
-import io.github.mafischer.kotlin2rtc.rtsp.*
+import app.babyzzz.kotlin2rtc.codec.BufferPcmSource
+import app.babyzzz.kotlin2rtc.rtsp.*
 
 val url = RtspUrls.withCredentials(streamUri, credentials) // in memory only, never logged
 val link = RtspBackchannelClient(url, network::allowsCamera).open() // throws BackchannelError
@@ -142,41 +142,34 @@ addresses and identifiers replaced), an in-process fake RTSP camera on loopback 
 
 ## Using it
 
-Releases are published as files of [GitHub Releases](https://github.com/mafischer/kotlin2rtc/releases) (jars, sources,
-javadoc, POM and Gradle Module Metadata, which carries each module's dependencies, plus `SHA256SUMS`). Gradle resolves
-them anonymously through an Ivy repository; the dependencies (kotlinx-coroutines, the Kotlin stdlib) come from Maven
-Central:
+From 0.2.0, releases are on Maven Central (signed, with sources and API docs). The 0.1.x releases were published only as
+files of the [GitHub Releases](https://github.com/baby-zzz/kotlin2rtc/releases) under the old group
+`io.github.mafischer` and packages `io.github.mafischer.kotlin2rtc.*`; 0.2.0 renamed both to `app.babyzzz.kotlin2rtc`.
 
 ```kotlin
 // settings.gradle.kts
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
-        ivy {
-            name = "kotlin2rtc"
-            url = uri("https://github.com/mafischer/kotlin2rtc/releases/download")
-            patternLayout { artifact("v[revision]/[artifact]-[revision](-[classifier])(.[ext])") }
-            metadataSources { gradleMetadata() }
-            content { includeGroup("io.github.mafischer") }
-        }
     }
 }
 
 // build.gradle.kts
 dependencies {
-    implementation("io.github.mafischer:kotlin2rtc-onvif:0.1.0")
-    implementation("io.github.mafischer:kotlin2rtc-rtsp:0.1.0") // brings kotlin2rtc-codec and -core with it
+    implementation("app.babyzzz.kotlin2rtc:kotlin2rtc-onvif:0.2.0") // x-release-please-version
+    implementation("app.babyzzz.kotlin2rtc:kotlin2rtc-rtsp:0.2.0") // x-release-please-version; brings kotlin2rtc-codec and -core with it
 }
 ```
 
 Pin what you download: Gradle's [dependency verification](https://docs.gradle.org/current/userguide/dependency_verification.html)
-(`./gradlew --write-verification-metadata sha256 help`) or dependency locking, and compare with the release's `SHA256SUMS`.
+(`./gradlew --write-verification-metadata sha256 help`) or dependency locking.
 
 To work on kotlin2rtc and an app together, use a composite build instead: `includeBuild("../kotlin2rtc")` in the app's
 `settings.gradle.kts` (the version then comes from this checkout).
 
-**Releasing:** push a tag `vX.Y.Z` on `main`; `.github/workflows/release.yml` builds, tests and creates the release with
-its files.
+**Releasing:** Baby Zzz's Jenkins job TelemetryKit - Release (`LIBRARY=kotlin2rtc`) releases from the Forgejo repository:
+the next version from the Conventional Commits, `CHANGELOG.md`, the release commit and tag, then, after an approval,
+main and the tag to GitHub, the GitHub Release and the signed publication to Maven Central.
 
 ## Acknowledgements
 
@@ -188,4 +181,4 @@ implementation.
 ## License
 
 [ISC](LICENSE), Copyright (c) 2026 Baby Zzz's LLC. Issues and pull requests:
-https://github.com/mafischer/kotlin2rtc/issues
+https://github.com/baby-zzz/kotlin2rtc/issues
