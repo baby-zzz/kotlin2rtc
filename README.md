@@ -167,7 +167,7 @@ Pin what you download: Gradle's [dependency verification](https://docs.gradle.or
 To work on kotlin2rtc and an app together, use a composite build instead: `includeBuild("../kotlin2rtc")` in the app's
 `settings.gradle.kts` (the version then comes from this checkout).
 
-**Releasing:** Baby Zzz's Jenkins job TelemetryKit - Release (`LIBRARY=kotlin2rtc`) releases from the Forgejo repository:
+**Releasing:** Baby Zzz's Jenkins job Libraries - Release (`LIBRARY=kotlin2rtc`) releases from the Forgejo repository:
 the next version from the Conventional Commits, `CHANGELOG.md`, the release commit and tag, then, after an approval,
 main and the tag to GitHub, the GitHub Release and the signed publication to Maven Central.
 
