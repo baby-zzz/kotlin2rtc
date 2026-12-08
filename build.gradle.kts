@@ -83,7 +83,8 @@ subprojects {
             if (providers.gradleProperty("signingInMemoryKey").isPresent) signAllPublications()
             pom {
                 name.set(project.name)
-                description.set(project.description)
+                // Lazily: a module sets its description in its own build file, which is evaluated after this block
+                description.set(provider { project.description })
             }
         }
         // The files of a GitHub Release (.github/workflows/release.yml): `publishAllPublicationsToGithubReleaseRepository`
