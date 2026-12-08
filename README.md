@@ -156,8 +156,8 @@ dependencyResolutionManagement {
 
 // build.gradle.kts
 dependencies {
-    implementation("app.babyzzz.kotlin2rtc:kotlin2rtc-onvif:0.2.0") // x-release-please-version
-    implementation("app.babyzzz.kotlin2rtc:kotlin2rtc-rtsp:0.2.0") // x-release-please-version; brings kotlin2rtc-codec and -core with it
+    implementation("app.babyzzz.kotlin2rtc:kotlin2rtc-onvif:0.2.1") // x-release-please-version
+    implementation("app.babyzzz.kotlin2rtc:kotlin2rtc-rtsp:0.2.1") // x-release-please-version; brings kotlin2rtc-codec and -core with it
 }
 ```
 
